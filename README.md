@@ -97,6 +97,24 @@ DevLab_PhotoInterrupter/
 
 UNIT Electronics MX - Jonathan Mejorado
 
+# Address management
+
+These methods are the same in every DevLab library.
+
+| Method | Description | Writes to the module |
+| --- | --- | --- |
+| `address()` | Address this object talks to. | No |
+| `connect(address)` | Talk to the photo interrupter at that address. | No |
+| `findDevices(list, maxCount)` | Addresses of the modules of this type; returns how many. | No |
+| `locate()` | Try the current address, otherwise search. Fails if there are zero or several. | No |
+| `readAddress(address)` | Address reported by the module. | No |
+| `usingStoredAddress(stored)` | Whether the address comes from flash. | No |
+| `changeAddress(newAddress)` | Store a new address (`0x08` to `0x77`). | Yes |
+| `resetFactoryAddress()` | Restore the factory address. | Yes |
+| `restart()` | Restart the module. | No |
+
+See the `i2c/findModule` and `i2c/changeAddress` examples.
+
 # License
 
 MIT License
